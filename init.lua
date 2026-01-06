@@ -1,10 +1,13 @@
 -- Global Settings (Skib)
 vim.opt.clipboard = "unnamedplus" -- Clipboard works with yank/put via the '+' register
 vim.g.mapleader = " "              -- Set space as the global leader key
-vim.opt.number = true 
+vim.opt.number = true
+vim.opt.tabstop = 4 
+vim.opt.shiftwidth = 4
+vim.opt.expandtab = true
+vim.opt.autoindent = true
 --  Color Scheme Setting 
 -- We are using Neovim's default theme.
-
 -- This section sets up the lazy.nvim package manager
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.loop.fs_stat(lazypath) then
@@ -21,32 +24,45 @@ vim.opt.rtp:prepend(lazypath)
 
 -- Define the plugins to install and configure
 require("lazy").setup({
- -- === Tokyo Night Colorscheme ===
-{
-  "folke/tokyonight.nvim",
-  lazy = false,      -- load immediately
-  priority = 1000,   -- load before other plugins
-  config = function()
-    vim.cmd.colorscheme("tokyonight-night")
-  end,
-},
-{
-    "nvim-treesitter/nvim-treesitter",
-    build = ":TSUpdate",
-    config = function()
-      -- This 'pcall' stops the error from blocking your startup
-      local ok, configs = pcall(require, "nvim-treesitter.configs")
-      if not ok then return end
+     -- === Tokyo Night Colorscheme ===
+        {
+      "folke/tokyonight.nvim",
+      lazy = false,      -- load immediately
+      priority = 1000,   -- load before other plugins
+      config = function()
+      vim.cmd.colorscheme("tokyonight-night")
+      end,
+    },
 
-      configs.setup({
-        ensure_installed = { "python", "java", "lua", "vim", "vimdoc" },
-        highlight = { 
-          enable = true, 
+    {
+        "nvim-treesitter/nvim-treesitter",
+        build = ":TSUpdate",
+        config = function()
+          -- This 'pcall' stops the error from blocking your startup
+          local ok, configs = pcall(require, "nvim-treesitter.configs")
+          if not ok then return end
+
+          configs.setup({
+            ensure_installed = { "python", "java", "lua", "vim", "vimdoc" },
+            highlight = { 
+              enable = true, 
+            },
+            indent = { enable = true },
+          })
+        end,
+      },
+      {
+      "lukas-reineke/indent-blankline.nvim",
+      main = "ibl",
+      opts = {
+        indent = {
+          char = "│",
         },
-        indent = { enable = true },
-      })
-    end,
-  }, 
+        scope = {
+          enabled = true,   -- highlights current indent scope
+        },
+      },
+    },
   -- === Oil.nvim (File Explorer in the current buffer) ===
   {
     'stevearc/oil.nvim',
