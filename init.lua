@@ -2,7 +2,7 @@
 vim.opt.clipboard = "unnamedplus" -- Clipboard works with yank/put via the '+' register
 vim.g.mapleader = " "              -- Set space as the global leader key
 vim.opt.number = true
-vim.opt.tabstop = 4 
+vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = true
 vim.opt.autoindent = true
@@ -31,6 +31,19 @@ require("lazy").setup({
       priority = 1000,   -- load before other plugins
       config = function()
       vim.cmd.colorscheme("tokyonight-night")
+      end,
+    },
+    
+{
+      "mg979/vim-visual-multi",
+      branch = "master",
+      init = function()
+        -- Optional: make it feel more VS Code–like
+        vim.g.VM_default_mappings = 1
+        vim.g.VM_maps = {
+          ["Find Under"]         = "<C-d>",
+          ["Find Subword Under"] = "<C-d>",
+        }
       end,
     },
 
