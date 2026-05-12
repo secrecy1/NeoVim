@@ -41,8 +41,8 @@ require("lazy").setup({
         -- Optional: make it feel more VS Code–like
         vim.g.VM_default_mappings = 1
         vim.g.VM_maps = {
-          ["Find Under"]         = "<C-d>",
-          ["Find Subword Under"] = "<C-d>",
+          ["Find Under"]         = "<C-S-d>",
+          ["Find Subword Under"] = "<C-S-d>",
         }
       end,
     },
@@ -149,7 +149,7 @@ cmp.setup({
       luasnip.lsp_expand(args.body)
     end,
   },
-
+  
   mapping = cmp.mapping.preset.insert({
     -- Navigate completion menu
     ['<Tab>'] = cmp.mapping(function(fallback)
