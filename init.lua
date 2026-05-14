@@ -20,7 +20,6 @@ if not vim.loop.fs_stat(lazypath) then
   })
 end
 vim.opt.rtp:prepend(lazypath)
--- The line that caused the error has been removed. The plugin path is correctly set above.
 
 -- Define the plugins to install and configure
 require("lazy").setup({
@@ -76,6 +75,31 @@ require("lazy").setup({
         },
       },
     },
+
+  -- === Image Preview (inline PNG/JPG/GIF preview in Neo-tree) ===
+  {
+    "3rd/image.nvim",
+    lazy = false,
+    config = function()
+      require("image").setup({
+        backend = "kitty",       -- Requires kitty terminal; swap to "ueberzug" if using ueberzug++
+        integrations = {
+          neotree = {
+            enabled = true,
+            clear_in_insert_mode = false,
+            download_remote_images = true,
+            only_render_image_at_cursor = false,
+            filetypes = { "png", "jpg", "jpeg", "gif", "webp" },
+          },
+        },
+        max_width = 60,
+        max_height = 30,
+        max_height_window_percentage = 50,
+        hijack_file_patterns = { "*.png", "*.jpg", "*.jpeg", "*.gif", "*.webp" },
+      })
+    end,
+  },
+
   -- === Oil.nvim (File Explorer in the current buffer) ===
   {
     'stevearc/oil.nvim',
@@ -98,6 +122,7 @@ require("lazy").setup({
       "nvim-lua/plenary.nvim",
       "nvim-tree/nvim-web-devicons", -- Required for icons
       "MunifTanjim/nui.nvim",
+      "3rd/image.nvim",              -- Required for image preview
     },
     config = function()
       require('neo-tree').setup({
@@ -107,6 +132,16 @@ require("lazy").setup({
         },
         filesystem = {
           follow_current_file = { enabled = true },
+        },
+        -- Clear image previews when Neo-tree re-renders to avoid stale images
+        event_handlers = {
+          {
+            event = "after_render",
+            handler = function()
+              local image = package.loaded["image"]
+              if image then image.clear() end
+            end,
+          },
         },
       })
 
@@ -194,7 +229,7 @@ cmp.setup({
           -- Ensure these servers are installed automatically
           ensure_installed = {
             'lua_ls',     -- For Lua and Neovim config files
-            'jsonls',     -- For JSON filesary/Caches/com.apple.siri.embeddedspeech: is a directory 
+            'jsonls',     -- For JSON files
             'html',       -- For HTML files
             'cssls',      -- For CSS files
             'ts_ls',   -- TypeScript/JavaScript support 
@@ -204,7 +239,6 @@ cmp.setup({
           },
           -- Automatically set up the servers once installed
           automatic_installation = true,
-          -- Removed the generic handler function in favor of lsp_zero.setup_servers() below
         })
         
         -- CRITICAL FIX: Use the dedicated lsp-zero function to set up the installed servers.
