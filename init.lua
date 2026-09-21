@@ -25,7 +25,7 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
      -- === Tokyo Night Colorscheme ===
         {
-      "folke/tokyonight.nvim",
+      "ellisonleao/gruvbox.nvim",
       lazy = false,      -- load immediately
       priority = 1000,   -- load before other plugins
       config = function()
